@@ -11,19 +11,15 @@ export function Motion() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
 
-    const lenis = new Lenis({ anchors: { offset: -72 } });
+    // The header is taller on phones (nav wraps to a second row).
+    const header = document.querySelector("header")?.offsetHeight ?? 72;
+    const lenis = new Lenis({ anchors: { offset: -header } });
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      gsap.to("[data-hero-name]", {
-        yPercent: -30,
-        opacity: 0.15,
-        ease: "none",
-        scrollTrigger: { trigger: "[data-hero]", start: "top top", end: "bottom top", scrub: true },
-      });
       gsap.fromTo(
         "[data-timeline-line]",
         { scaleY: 0 },

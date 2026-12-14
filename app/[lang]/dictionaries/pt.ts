@@ -18,11 +18,26 @@ export const pt: Dictionary = {
     otherLangName: "View in English",
   },
   hero: {
-    role: "Engenheiro de software full-stack",
-    intro:
-      "Desenvolvo produtos web e mobile com TypeScript, React, Next.js, React Native e .NET. Moro em Belo Horizonte e trabalho remoto.",
-    projects: "Ver meus projetos",
-    contact: "Falar comigo",
+    now: "Agora: Engenheiro de software II no CIT SENAI",
+    title: "Entrego produtos inteiros para clientes reais.",
+    role: "Engenheiro de software full-stack.",
+    intro: "Web com Next.js, mobile com React Native, back-end em .NET e Node.",
+    available: "Aberto a vagas CLT, remoto ou em Belo Horizonte",
+    projects: "Ver o que entreguei",
+    resume: "Baixar currículo",
+    stats: [
+      ["4+ anos", "entregando em produção"],
+      ["6 projetos", "entregues, 5 no ar"],
+      ["3 frentes", "web, mobile e .NET"],
+    ] as [string, string][],
+    lanes: "Onde trabalhei e estudei",
+    axisNow: "Hoje",
+    live: "No ar",
+    taglines: {
+      prado: "Site oficial de um time de futsal de Belo Horizonte",
+      ramosStore: "Mais de 220 clubes, pedido pelo WhatsApp",
+      paredao: "Torneio de goleiros: galeria e inscrição",
+    },
   },
   about: {
     title: "Sobre",
@@ -64,7 +79,7 @@ export const pt: Dictionary = {
       },
       {
         org: "UwaVerde",
-        role: "Engenheiro de software front-end",
+        role: "Engenheiro de software front-end (meio período)",
         period: "jun 2024 – jun 2025",
         place: "Hamburgo (remoto)",
         points: [

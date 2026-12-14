@@ -18,11 +18,26 @@ export const en = {
     otherLangName: "Ver em português",
   },
   hero: {
-    role: "Full-stack software engineer",
-    intro:
-      "I build web and mobile products with TypeScript, React, Next.js, React Native and .NET. Based in Belo Horizonte, Brazil, working remotely.",
-    projects: "See my work",
-    contact: "Get in touch",
+    now: "Now: Software Engineer II at CIT SENAI",
+    title: "I ship whole products for real clients.",
+    role: "Full-stack software engineer.",
+    intro: "Web with Next.js, mobile with React Native, back ends in .NET and Node.",
+    available: "Open to full-time roles, remote or in Belo Horizonte",
+    projects: "See what I shipped",
+    resume: "Download resume",
+    stats: [
+      ["4+ years", "shipping to production"],
+      ["6 projects", "shipped, 5 of them live"],
+      ["3 stacks", "web, mobile and .NET"],
+    ] as [string, string][],
+    lanes: "Where I worked and studied",
+    axisNow: "Now",
+    live: "Live",
+    taglines: {
+      prado: "Official site of a Belo Horizonte futsal club",
+      ramosStore: "220+ clubs, checkout over WhatsApp",
+      paredao: "Goalkeeper tournament: gallery and sign-up",
+    },
   },
   about: {
     title: "About",
@@ -64,7 +79,7 @@ export const en = {
       },
       {
         org: "UwaVerde",
-        role: "Front-end Software Engineer",
+        role: "Front-end Software Engineer (part-time)",
         period: "Jun 2024 – Jun 2025",
         place: "Hamburg (remote)",
         points: [

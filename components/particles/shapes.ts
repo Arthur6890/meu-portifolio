@@ -1,20 +1,21 @@
 // Target positions (x, y, z per point) for each shape the particle cloud morphs into.
 
-export const shapeNames = ["sphere", "field", "wave", "at"] as const;
+export const shapeNames = ["lanes", "field", "wave", "at"] as const;
 export type ShapeName = (typeof shapeNames)[number];
 
-type Layout = { width: number; height: number; mobile: boolean };
+// laneX / laneY: x and [top, bottom] y of each employer lane on the z = 0 plane; laneOf: lane of each point.
+type Layout = { width: number; height: number; mobile: boolean; laneX: number[]; laneY: [number, number][]; laneOf: Uint8Array };
 
-function sphere(n: number, r: number, cx: number, cy: number) {
+export const LANES = 5;
+
+// Each job is a vertical stream whose length is its time span on the hero's time axis.
+function lanes(n: number, laneX: number[], laneY: [number, number][], laneOf: Uint8Array) {
   const out = new Float32Array(n * 3);
-  const golden = Math.PI * (3 - Math.sqrt(5));
   for (let i = 0; i < n; i++) {
-    const y = 1 - (i / (n - 1)) * 2;
-    const ring = Math.sqrt(1 - y * y);
-    const a = golden * i;
-    out[i * 3] = cx + Math.cos(a) * ring * r;
-    out[i * 3 + 1] = cy + y * r;
-    out[i * 3 + 2] = Math.sin(a) * ring * r;
+    const [top, bottom] = laneY[laneOf[i]];
+    out[i * 3] = laneX[laneOf[i]] + (Math.random() - 0.5) * 0.015;
+    out[i * 3 + 1] = bottom + Math.random() * (top - bottom);
+    out[i * 3 + 2] = (Math.random() - 0.5) * 0.1;
   }
   return out;
 }
@@ -71,9 +72,9 @@ function glyph(n: number, char: string, size: number, cx: number, cy: number) {
 }
 
 // width/height are the visible size of the z = 0 plane in world units.
-export function buildShapes(n: number, { width, height, mobile }: Layout): Record<ShapeName, Float32Array> {
+export function buildShapes(n: number, { width, height, mobile, laneX, laneY, laneOf }: Layout): Record<ShapeName, Float32Array> {
   return {
-    sphere: mobile ? sphere(n, width * 0.36, 0, height * 0.2) : sphere(n, height * 0.27, width * 0.27, height * 0.04),
+    lanes: lanes(n, laneX, laneY, laneOf),
     field: field(n, width * 1.6, height * 1.6),
     wave: wave(n, width * 1.4, 6, -height * 0.32),
     at: mobile ? glyph(n, "@", width * 0.8, 0, -height * 0.2) : glyph(n, "@", height * 0.75, width * 0.24, 0),
@@ -81,4 +82,4 @@ export function buildShapes(n: number, { width, height, mobile }: Layout): Recor
 }
 
 // How visible the cloud is per shape: quieter where it sits behind body text.
-export const shapeOpacity: Record<ShapeName, number> = { sphere: 0.55, field: 0.22, wave: 0.3, at: 0.55 };
+export const shapeOpacity: Record<ShapeName, number> = { lanes: 0.5, field: 0.22, wave: 0.3, at: 0.55 };

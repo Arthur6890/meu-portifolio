@@ -1,10 +1,17 @@
 :root {
-  --bg: #08151f;
-  --surface: #0f2130;
-  --line: #1c3547;
-  --ink: #e8f2f8;
-  --mute: #8aa4b5;
-  --accent: #36bcf7;
+  --bg: #15171a;
+  --surface: #1e2125;
+  --line: #2e3238;
+  --ink: #eceae4;
+  --mute: #9a9890;
+  --accent: #ff4f9a;
+
+  // One colour per employer; used only to say which job something belongs to.
+  --lane-cit: #ff4f9a;
+  --lane-qive: #6ea8fe;
+  --lane-flash: #5fd4a0;
+  --lane-uwa: #f2c94c;
+  --lane-ufmg: #c792ea;
 
   --pad: clamp(1.25rem, 5vw, 4rem);
   --measure: 38rem;

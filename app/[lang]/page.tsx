@@ -1,8 +1,9 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Motion } from "@/components/Motion";
 import { ParticlesLoader } from "@/components/particles/ParticlesLoader";
-import { links, projects, stack } from "./data";
+import { laneColor, laneSpans, links, projects, stack, timeline } from "./data";
 import { getDictionary, hasLocale } from "./dictionaries";
 import s from "./page.module.scss";
 
@@ -24,6 +25,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <a className={s.brand} href="#top">
           Arthur Ramos
         </a>
+        <p className={s.now}>
+          <span className={s.pulse} aria-hidden />
+          {t.hero.now}
+        </p>
         <nav aria-label={t.nav.label} className={s.nav}>
           <a href="#about">{t.nav.about}</a>
           <a href="#experience">{t.nav.experience}</a>
@@ -41,26 +46,90 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </header>
 
       <main id="main" className={s.main}>
-        <section id="top" className={s.hero} data-hero data-shape="sphere">
-          <h1 className={s.name} data-hero-name>
-            <span className={s.line}>
-              <span>Arthur</span>
-            </span>
-            <span className={s.line}>
-              <span>Ramos</span>
-            </span>
-          </h1>
+        <section id="top" className={s.hero} data-shape="lanes">
           <div className={s.heroText}>
-            <p className={s.role}>{t.hero.role}</p>
-            <p className={s.intro}>{t.hero.intro}</p>
+            <h1 className={s.headline}>{t.hero.title}</h1>
+            <p className={s.intro}>
+              <strong>{t.hero.role}</strong> {t.hero.intro}
+            </p>
+            {/* Narrow screens: the header has no room for the status line, so it sits with the availability. */}
+            <p className={s.nowNarrow}>
+              <span className={s.pulse} aria-hidden />
+              {t.hero.now}
+            </p>
+            <p className={s.available}>{t.hero.available}</p>
             <div className={s.actions}>
               <a className={s.primary} href="#projects">
                 {t.hero.projects}
               </a>
-              <a className={s.secondary} href="#contact">
-                {t.hero.contact}
+              <a className={s.secondary} href={resume} target="_blank" rel="noreferrer">
+                {t.hero.resume}
               </a>
             </div>
+            <ul className={s.stats}>
+              {t.hero.stats.map(([value, label]) => (
+                <li key={value}>
+                  <strong>{value}</strong>
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ul>
+            <div className={s.laneKey}>
+              <p>{t.hero.lanes}</p>
+              <ul>
+                {t.experience.items.map((job) => (
+                  <li key={job.org} style={{ "--lane": laneColor(job.org) } as CSSProperties}>
+                    {job.org}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Time axis for the 3D particle streams: each job's lane runs from its end date (top) to its start. */}
+          <div className={s.lanes} data-lanes aria-hidden>
+            <span className={s.axisNow}>{t.hero.axisNow}</span>
+            {timeline.lanes.map((lane, k) => (
+              <span
+                key={lane.org}
+                className={s.laneLabel}
+                style={{ "--lane": laneColor(lane.org), "--k": k - 2, top: `${laneSpans[k][0] * 100}%` } as CSSProperties}
+              >
+                {lane.org}
+              </span>
+            ))}
+            <span className={s.axisStart}>{timeline.start[0]}</span>
+          </div>
+
+          <div className={s.shipped}>
+            {projects.slice(0, 3).map((project, i) => {
+              const text = t.projects.items[project.id];
+              return (
+                <a
+                  key={project.id}
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={i === 0 ? s.feature : s.mini}
+                >
+                  <Image
+                    src={project.image!}
+                    alt=""
+                    width={1440}
+                    height={900}
+                    sizes={i === 0 ? "(min-width: 960px) 45vw, 100vw" : "(min-width: 960px) 22vw, 50vw"}
+                    priority={i === 0}
+                  />
+                  <span className={s.shippedMeta}>
+                    <span>
+                      <strong>{text.name}</strong>
+                      <span>{t.hero.taglines[project.id as keyof typeof t.hero.taglines]}</span>
+                    </span>
+                    {i === 0 && <span className={s.live}>{t.hero.live}</span>}
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </section>
 
@@ -90,7 +159,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <ol className={s.timeline} data-timeline>
             <span className={s.timelineLine} data-timeline-line aria-hidden />
             {t.experience.items.map((job) => (
-              <li key={job.org} className={s.job}>
+              <li key={job.org} className={s.job} style={{ "--lane": laneColor(job.org) } as CSSProperties}>
                 <p className={s.period}>{job.period}</p>
                 <div>
                   <h3 className={s.jobTitle}>
@@ -134,8 +203,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     </a>
                   )}
                   <div className={s.projectText}>
-                    {text.tag && <p className={s.tag}>{text.tag}</p>}
                     <h3 className={s.projectName}>{text.name}</h3>
+                    {text.tag && <p className={s.tag}>{text.tag}</p>}
                     <p>{text.description}</p>
                     <p className={s.projectStack}>{project.stack.join(", ")}</p>
                     <p className={s.projectLinks}>

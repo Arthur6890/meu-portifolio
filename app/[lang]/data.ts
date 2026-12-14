@@ -8,6 +8,36 @@ export const links = {
   resume: { en: "/resume-arthur-ramos-en.pdf", pt: "/curriculo-arthur-ramos-pt.pdf" },
 };
 
+// Each employer's lane colour (CSS variables in globals.scss).
+const laneKeys: Record<string, string> = {
+  "CIT SENAI": "cit",
+  Qive: "qive",
+  "Flash Benefícios": "flash",
+  UwaVerde: "uwa",
+  UFMG: "ufmg",
+};
+export const laneColor = (org: string) => `var(--lane-${laneKeys[org] ?? "cit"})`;
+
+// The hero lanes share one time axis: "now" at the top, the start of university at the bottom.
+// Same order as the experience list and the particle colours. Months as [year, month].
+export const timeline = {
+  now: [2026, 12] as const,
+  start: [2019, 8] as const,
+  lanes: [
+    { org: "CIT SENAI", from: [2026, 9], to: null },
+    { org: "Qive", from: [2025, 12], to: [2026, 7] },
+    { org: "UwaVerde", from: [2024, 6], to: [2025, 6] },
+    { org: "Flash Benefícios", from: [2022, 3], to: [2025, 10] },
+    { org: "UFMG", from: [2019, 8], to: [2024, 12] },
+  ] as { org: string; from: [number, number]; to: [number, number] | null }[],
+};
+
+const months = ([y, m]: readonly [number, number]) => y * 12 + m;
+// 0 = now (top of the axis), 1 = start (bottom).
+export const axisAt = (date: readonly [number, number] | null) =>
+  date ? (months(timeline.now) - months(date)) / (months(timeline.now) - months(timeline.start)) : 0;
+export const laneSpans = timeline.lanes.map((l) => [axisAt(l.to), axisAt(l.from)] as [top: number, bottom: number]);
+
 export type ProjectId = "prado" | "ramosStore" | "paredao" | "almoxarifado" | "forge" | "thesis";
 
 export const projects: {
@@ -34,7 +64,7 @@ export const projects: {
   },
   {
     id: "almoxarifado",
-    image: "/projects/almoxarifado.png",
+    // shortcut: the current screenshot shows an empty table; add image back once a populated capture exists.
     demo: "https://cit-almoxarifado.vercel.app/",
     stack: ["React", "TypeScript", "IndexedDB", "PWA"],
   },
