@@ -232,22 +232,26 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <h2 id="stack-title" className={s.title}>
             {t.stack.title}
           </h2>
-          <div className={s.stack}>
-            {stack.map((group) => (
-              <div key={group.id} className={s.stackGroup}>
-                <h3>{t.stack.groups[group.id]}</h3>
-                <ul>
-                  {group.items.map(([icon, label]) => (
-                    <li key={icon}>
-                      {/* eslint-disable-next-line @next/next/no-img-element -- static SVG icons, nothing to optimize */}
-                      <img src={`/icons/${icon}.svg`} alt="" width={40} height={40} loading="lazy" />
-                      <span>{label}</span>
+          <p className={s.stackLead}>{t.stack.lead}</p>
+          <ul className={s.stack}>
+            {stack.map((tool) => (
+              <li key={tool.label}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static SVG icons, nothing to optimize */}
+                <img src={`/icons/${tool.icon}.svg`} alt="" width={32} height={32} loading="lazy" />
+                <span className={s.stackName}>{tool.label}</span>
+                <ul className={s.places}>
+                  {tool.places.map((place) => (
+                    <li
+                      key={place}
+                      style={{ "--lane": place === "projects" ? "var(--mute)" : laneColor(place) } as CSSProperties}
+                    >
+                      {place === "projects" ? t.stack.projects : place === "Flash Benefícios" ? "Flash" : place}
                     </li>
                   ))}
                 </ul>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
         <section id="contact" data-shape="at" className={`${s.section} ${s.contact}`} aria-labelledby="contact-title">

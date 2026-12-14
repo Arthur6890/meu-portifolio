@@ -150,14 +150,8 @@ export const pt: Dictionary = {
   },
   stack: {
     title: "Ferramentas que uso",
-    groups: {
-      languages: "Linguagens",
-      front: "Front-end e mobile",
-      back: "Back-end",
-      data: "Bancos de dados",
-      testing: "Testes",
-      tools: "Ferramentas e entrega",
-    },
+    lead: "Cada uma com os lugares onde usei de verdade.",
+    projects: "projetos próprios",
   },
   contact: {
     title: "Vamos conversar",

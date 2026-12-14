@@ -76,26 +76,24 @@ export const projects: {
   },
 ];
 
-export type StackGroupId = "languages" | "front" | "back" | "data" | "testing" | "tools";
+// "projects" = personal and freelance projects (no employer lane).
+export type StackPlace = "CIT SENAI" | "Qive" | "UwaVerde" | "Flash Benefícios" | "UFMG" | "projects";
 
-// Icon files in /public/icons come from skillicons.dev (MIT).
-export const stack: { id: StackGroupId; items: [icon: string, label: string][] }[] = [
-  {
-    id: "languages",
-    items: [["ts", "TypeScript"], ["js", "JavaScript"], ["cs", "C#"], ["dart", "Dart"], ["java", "Java"], ["html", "HTML"], ["css", "CSS"]],
-  },
-  {
-    id: "front",
-    items: [["react", "React / React Native"], ["nextjs", "Next.js"], ["redux", "Redux"], ["vue", "Vue"], ["nuxtjs", "Nuxt"], ["flutter", "Flutter"], ["sass", "Sass"], ["tailwind", "Tailwind"]],
-  },
-  {
-    id: "back",
-    items: [["nodejs", "Node.js"], ["express", "Express"], ["nestjs", "NestJS"], ["dotnet", ".NET"], ["graphql", "GraphQL"]],
-  },
-  { id: "data", items: [["postgres", "PostgreSQL"], ["mongodb", "MongoDB"], ["sqlite", "SQLite"]] },
-  { id: "testing", items: [["jest", "Jest"], ["vitest", "Vitest"]] },
-  {
-    id: "tools",
-    items: [["git", "Git"], ["github", "GitHub"], ["githubactions", "GitHub Actions"], ["gitlab", "GitLab"], ["bitbucket", "Bitbucket"], ["docker", "Docker"], ["kubernetes", "Kubernetes"], ["vercel", "Vercel"], ["figma", "Figma"]],
-  },
+// Only what is on the résumé, each with the places it was actually used there.
+export const stack: { icon: string; label: string; places: StackPlace[] }[] = [
+  { icon: "ts", label: "TypeScript", places: ["CIT SENAI", "Qive", "UwaVerde", "UFMG", "projects"] },
+  { icon: "nextjs", label: "Next.js", places: ["CIT SENAI", "Qive", "Flash Benefícios", "UFMG", "projects"] },
+  { icon: "react", label: "React", places: ["CIT SENAI", "UwaVerde", "projects"] },
+  { icon: "react", label: "React Native", places: ["CIT SENAI"] },
+  { icon: "redux", label: "Redux", places: ["Qive"] },
+  { icon: "dotnet", label: ".NET / C#", places: ["CIT SENAI"] },
+  { icon: "nodejs", label: "Node.js", places: ["UFMG", "projects"] },
+  { icon: "express", label: "Express", places: ["UFMG", "projects"] },
+  { icon: "postgres", label: "PostgreSQL", places: ["UFMG"] },
+  { icon: "mongodb", label: "MongoDB", places: ["UFMG"] },
+  { icon: "jest", label: "Jest + Testing Library", places: ["CIT SENAI", "Qive", "projects"] },
+  { icon: "vitest", label: "Vitest", places: ["UFMG"] },
+  { icon: "githubactions", label: "GitHub Actions", places: ["CIT SENAI", "UwaVerde"] },
+  { icon: "vercel", label: "Vercel", places: ["UwaVerde", "projects"] },
+  { icon: "figma", label: "Figma", places: ["UwaVerde"] },
 ];

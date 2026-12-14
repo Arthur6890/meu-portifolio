@@ -740,41 +740,63 @@ $wide: 960px;
 
 /* Stack */
 
-.stack {
-  display: grid;
-  gap: 2.25rem;
+.stackLead {
+  color: var(--mute);
 }
 
-.stackGroup {
+/* One row per tool: icon, name, then a dot in each employer's lane colour. */
+.stack {
   display: grid;
-  gap: 0.9rem;
+  border-top: 1px solid var(--line);
 
-  h3 {
-    color: var(--mute);
-    font-size: 0.95rem;
-    font-weight: 500;
+  > li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+    align-items: center;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+
+    @media (min-width: $wide) {
+      grid-template-columns: 2rem 13rem minmax(0, 1fr);
+    }
   }
 
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
+  img {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+.stackName {
+  font-weight: 700;
+}
+
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  grid-column: 2;
+  color: var(--mute);
+  font-size: 0.9rem;
+
+  @media (min-width: $wide) {
+    grid-column: 3;
   }
 
   li {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.4rem 0.85rem 0.4rem 0.4rem;
-    border: 1px solid var(--line);
-      background: var(--surface);
-    font-size: 0.95rem;
-  }
+    gap: 0.4rem;
 
-  img {
-    width: 1.75rem;
-    height: 1.75rem;
+    &::before {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--lane);
     }
+  }
 }
 
 /* Contact */

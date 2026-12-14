@@ -1,4 +1,4 @@
-import type { ProjectId, StackGroupId } from "../data";
+import type { ProjectId } from "../data";
 
 export const en = {
   meta: {
@@ -150,14 +150,8 @@ export const en = {
   },
   stack: {
     title: "Tools I work with",
-    groups: {
-      languages: "Languages",
-      front: "Front end and mobile",
-      back: "Back end",
-      data: "Databases",
-      testing: "Testing",
-      tools: "Tooling and delivery",
-    } satisfies Record<StackGroupId, string>,
+    lead: "Each one with the places I actually used it.",
+    projects: "own projects",
   },
   contact: {
     title: "Let's talk",
