@@ -133,7 +133,10 @@ $wide: 960px;
 }
 
 .resume {
-  padding: 0.55rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
   border: 1px solid var(--line);
   font-size: 0.9rem;
   transition: border-color 0.2s;

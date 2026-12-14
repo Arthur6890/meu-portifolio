@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T16:36:11.454Z",
+  "title": "Design System: Arthur Ramos",
+  "extensions": {
+    "colorMeta": {
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#15171a",
+        "tonalRamp": [
+          "#050607",
+          "#090a0c",
+          "#0e0f11",
+          "#121416",
+          "#15171a",
+          "#5b5d5f",
+          "#969798",
+          "#d0d1d1"
+        ]
+      },
+      "graphite-surface": {
+        "role": "neutral",
+        "displayName": "Graphite Surface",
+        "canonical": "#1e2125",
+        "tonalRamp": [
+          "#080809",
+          "#0d0f11",
+          "#141518",
+          "#1a1c1f",
+          "#1e2125",
+          "#626466",
+          "#9a9b9d",
+          "#d2d3d3"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#2e3238",
+        "tonalRamp": [
+          "#0c0d0e",
+          "#151619",
+          "#1e2124",
+          "#272b30",
+          "#2e3238",
+          "#6d7074",
+          "#a1a3a5",
+          "#d5d6d7"
+        ]
+      },
+      "bone-ink": {
+        "role": "neutral",
+        "displayName": "Bone Ink",
+        "canonical": "#eceae4",
+        "tonalRamp": [
+          "#3b3b39",
+          "#6a6967",
+          "#999894",
+          "#c9c7c2",
+          "#eceae4",
+          "#f2f0ec",
+          "#f6f6f3",
+          "#fbfbfa"
+        ]
+      },
+      "ash-mute": {
+        "role": "neutral",
+        "displayName": "Ash Mute",
+        "canonical": "#9a9890",
+        "tonalRamp": [
+          "#272624",
+          "#454441",
+          "#64635e",
+          "#83817a",
+          "#9a9890",
+          "#b8b7b1",
+          "#d2d1cd",
+          "#ebeae9"
+        ]
+      },
+      "signal-pink": {
+        "role": "primary",
+        "displayName": "Signal Pink",
+        "canonical": "#ff4f9a",
+        "tonalRamp": [
+          "#401427",
+          "#732445",
+          "#a63364",
+          "#d94383",
+          "#ff4f9a",
+          "#ff84b8",
+          "#ffb0d2",
+          "#ffdceb"
+        ]
+      },
+      "lane-cit": {
+        "role": "secondary",
+        "displayName": "Lane: CIT SENAI",
+        "canonical": "#ff4f9a",
+        "tonalRamp": [
+          "#401427",
+          "#732445",
+          "#a63364",
+          "#d94383",
+          "#ff4f9a",
+          "#ff84b8",
+          "#ffb0d2",
+          "#ffdceb"
+        ]
+      },
+      "lane-qive": {
+        "role": "secondary",
+        "displayName": "Lane: Qive",
+        "canonical": "#6ea8fe",
+        "tonalRamp": [
+          "#1c2a40",
+          "#314c72",
+          "#486da5",
+          "#5e8fd8",
+          "#6ea8fe",
+          "#9ac2fe",
+          "#bed8ff",
+          "#e2eeff"
+        ]
+      },
+      "lane-flash": {
+        "role": "secondary",
+        "displayName": "Lane: Flash Benefícios",
+        "canonical": "#5fd4a0",
+        "tonalRamp": [
+          "#183528",
+          "#2b5f48",
+          "#3e8a68",
+          "#51b488",
+          "#5fd4a0",
+          "#8fe1bd",
+          "#b7ecd4",
+          "#dff6ec"
+        ]
+      },
+      "lane-uwa": {
+        "role": "secondary",
+        "displayName": "Lane: UwaVerde",
+        "canonical": "#f2c94c",
+        "tonalRamp": [
+          "#3d3213",
+          "#6d5a22",
+          "#9d8331",
+          "#ceab41",
+          "#f2c94c",
+          "#f6d982",
+          "#f9e7ae",
+          "#fcf4db"
+        ]
+      },
+      "lane-ufmg": {
+        "role": "secondary",
+        "displayName": "Lane: UFMG",
+        "canonical": "#c792ea",
+        "tonalRamp": [
+          "#32253b",
+          "#5a4269",
+          "#815f98",
+          "#a97cc7",
+          "#c792ea",
+          "#d8b3f0",
+          "#e6cef6",
+          "#f4e9fb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only; Archivo 800 condensed to wdth 70."
+      },
+      "display-contact": {
+        "displayName": "Display Contact",
+        "purpose": "The closing contact line; wdth 75."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles at normal width, sticky in the left column on desktop."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Hero stats; condensed to wdth 72."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Hero intro and About opening."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy at a 38rem measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Dates, tags, nav and captions; tabular figures for dates."
+      }
+    },
+    "shadows": [
+      {
+        "name": "now-halo",
+        "value": "0 0 0 0.25rem color-mix(in srgb, #ff4f9a 25%, transparent)",
+        "purpose": "Halo around the pulsing 'now' dot only."
+      },
+      {
+        "name": "timeline-cutout",
+        "value": "0 0 0 3px #15171a",
+        "purpose": "Cuts each lane-coloured timeline dot out of the hairline spine."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "0.2s",
+        "purpose": "Border, background and colour changes on hover."
+      },
+      {
+        "name": "shot-zoom",
+        "value": "transform 0.6s cubic-bezier(0.2, 0.9, 0.1, 1)",
+        "purpose": "Project screenshot scales to 1.03 on hover."
+      },
+      {
+        "name": "hero-fade",
+        "value": "fade 0.7s 0.1s ease-out (opacity 0, translateY 12px)",
+        "purpose": "Shipped-work column entrance."
+      },
+      {
+        "name": "particle-morph",
+        "value": "exponential ease, k = 1 - exp(-delta * 2.2)",
+        "purpose": "Particle cloud morphs lanes > field > wave > @ as sections cross mid-screen; lanes flow downward at 0.12 units/s."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Particles render once per shape on demand, no flow or pointer response; smooth scroll and CSS transitions off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "timeline-columns",
+        "value": "720px"
+      },
+      {
+        "name": "wide",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one pink action per view: 'See what I shipped'.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">See what I shipped</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 1.4rem; border: 2px solid var(--ink, #eceae4); border-radius: 0; font-family: var(--font-sans, Archivo), system-ui, sans-serif; font-weight: 800; text-decoration: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s; border-color: var(--accent, #ff4f9a); background: var(--accent, #ff4f9a); color: var(--bg, #15171a); } .ds-btn-primary:hover { background: color-mix(in srgb, var(--accent, #ff4f9a) 82%, white); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #ff4f9a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Bone outline beside the primary: 'Download resume'.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Download resume</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 1.4rem; border: 2px solid var(--ink, #eceae4); border-radius: 0; font-family: var(--font-sans, Archivo), system-ui, sans-serif; font-weight: 800; text-decoration: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s; background: transparent; color: var(--ink, #eceae4); } .ds-btn-secondary:hover { border-color: var(--accent, #ff4f9a); color: var(--accent, #ff4f9a); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent, #ff4f9a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Link Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Hairline box for the header résumé and contact links.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">LinkedIn</a>",
+      "css": ".ds-btn-outline { display: inline-block; padding: 0.6rem 1.1rem; border: 1px solid var(--line, #2e3238); border-radius: 0; color: var(--ink, #eceae4); font-family: var(--font-sans, Archivo), system-ui, sans-serif; font-weight: 600; text-decoration: none; transition: border-color 0.2s; } .ds-btn-outline:hover { border-color: var(--accent, #ff4f9a); } .ds-btn-outline:focus-visible { outline: 2px solid var(--accent, #ff4f9a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Mute links, 44px tall, brightening on hover; a scrolling second row on phones.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">About</a><a href=\"#\">Experience</a><a href=\"#\">Projects</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 1.75rem; color: var(--mute, #9a9890); font-family: var(--font-sans, Archivo), system-ui, sans-serif; font-size: 0.95rem; overflow-x: auto; scrollbar-width: none; } .ds-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: none; } .ds-nav a:hover { color: var(--ink, #eceae4); } .ds-nav a:focus-visible { outline: 2px solid var(--accent, #ff4f9a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Shipped Card",
+      "kind": "card",
+      "refersTo": "card-shipped",
+      "description": "Hero project card: top-cropped screenshot, condensed name, mute summary, optional Live badge.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-img\"></span><span class=\"ds-card-meta\"><span><strong>Prado FC</strong><span>Official site of a Belo Horizonte futsal club</span></span><span class=\"ds-live\">Live</span></span></a>",
+      "css": ".ds-card { display: block; max-width: 22rem; border: 1px solid var(--line, #2e3238); background: var(--surface, #1e2125); color: var(--ink, #eceae4); font-family: var(--font-sans, Archivo), system-ui, sans-serif; text-decoration: none; transition: border-color 0.2s; } .ds-card:hover { border-color: var(--accent, #ff4f9a); } .ds-card:focus-visible { outline: 2px solid var(--accent, #ff4f9a); outline-offset: 3px; } .ds-card-img { display: block; aspect-ratio: 16 / 8; background: #2e3238; } .ds-card-meta { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 0.9rem 1rem 1rem; } .ds-card-meta strong { display: block; font-size: 1.6rem; font-weight: 800; font-stretch: 75%; line-height: 1.1; } .ds-card-meta strong + span { display: block; margin-top: 0.3rem; color: var(--mute, #9a9890); font-size: 0.9rem; line-height: 1.4; } .ds-live { flex: none; padding: 0.3rem 0.6rem; background: var(--accent, #ff4f9a); color: var(--bg, #15171a); font-size: 0.8rem; font-weight: 800; }"
+    },
+    {
+      "name": "Availability Badge",
+      "kind": "chip",
+      "refersTo": "badge-available",
+      "description": "Square surface badge led by a pink 'now' dot.",
+      "html": "<p class=\"ds-available\">Open to full-time roles, remote or in Belo Horizonte</p>",
+      "css": ".ds-available { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0; padding: 0.6rem 0.9rem; border: 1px solid var(--line, #2e3238); background: var(--surface, #1e2125); color: var(--ink, #eceae4); font-family: var(--font-sans, Archivo), system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; } .ds-available::before { content: \"\"; flex: none; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent, #ff4f9a); }"
+    },
+    {
+      "name": "Stack Chip",
+      "kind": "chip",
+      "refersTo": "chip-stack",
+      "description": "Static square chip with a brand logo; never interactive.",
+      "html": "<ul class=\"ds-chips\"><li><span class=\"ds-logo\"></span>TypeScript</li><li><span class=\"ds-logo\"></span>Next.js</li></ul>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0; list-style: none; } .ds-chips li { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.85rem 0.4rem 0.4rem; border: 1px solid var(--line, #2e3238); background: var(--surface, #1e2125); color: var(--ink, #eceae4); font-family: var(--font-sans, Archivo), system-ui, sans-serif; font-size: 0.95rem; } .ds-logo { width: 1.75rem; height: 1.75rem; background: #2e3238; }"
+    },
+    {
+      "name": "Experience Timeline Entry",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Hairline spine, lane-coloured dot, tabular dates, employer in its lane colour.",
+      "html": "<ol class=\"ds-timeline\"><li style=\"--lane: #6ea8fe\"><p class=\"ds-period\">Dec 2025 – Jul 2026</p><div><h3>Front-end Software Engineer, <span>Qive</span></h3><p class=\"ds-place\">São Carlos (remote)</p></div></li></ol>",
+      "css": ".ds-timeline { position: relative; display: grid; gap: 3rem; margin: 0; padding: 0 0 0 1.75rem; list-style: none; font-family: var(--font-sans, Archivo), system-ui, sans-serif; color: var(--ink, #eceae4); } .ds-timeline::before { content: \"\"; position: absolute; inset: 0.55rem auto 0 0; width: 1px; background: var(--line, #2e3238); } .ds-timeline li { position: relative; display: grid; grid-template-columns: 11rem 1fr; gap: 0.4rem 2rem; } .ds-timeline li::before { content: \"\"; position: absolute; top: 0.5rem; left: calc(-1.75rem - 4px); width: 9px; height: 9px; border-radius: 50%; background: var(--lane); box-shadow: 0 0 0 3px var(--bg, #15171a); } .ds-period, .ds-place { margin: 0; color: var(--mute, #9a9890); font-size: 0.95rem; font-variant-numeric: tabular-nums; } .ds-timeline h3 { margin: 0; font-size: 1.2rem; font-weight: 600; line-height: 1.35; } .ds-timeline h3 span { color: var(--lane); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Shipping Log",
+    "overview": "The site reads like a release log. Every job is a lane running in parallel on one time axis, and every project is a shipped release. The ground is a quiet graphite, the type is bone-white Archivo, and one hot pink marks the single thing to do or the thing that is happening now. Everything else is neutral, so the pink and the employer lanes carry the meaning.\n\nDensity is calm and editorial: wide section padding, a sticky section title in a narrow left column, content in a wide right column. Forms are square and drawn with hairlines; nothing floats on a shadow. Depth comes from one fixed WebGL particle cloud behind the content. In the hero it forms the employer lanes, coloured per job and scaled to each job's dates; further down the page it morphs into a field, a wave and an @ sign, then sits quietly behind the text.\n\nThe system rejects the giant-name-plus-glowing-sphere developer hero: the motion encodes the career rather than decorating it.",
+    "keyCharacteristics": [
+      "Graphite ground, bone ink, one hot-pink action colour.",
+      "Five lane colours that only say which job something belongs to.",
+      "Square corners and 1px hairline borders everywhere.",
+      "Condensed Archivo (wdth 70 to 75, weight 800) for display and figures; Archivo is the only typeface.",
+      "Particle lanes as a time axis in the hero, morphing per section."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Signal Pink is reserved for action and \"now\". If something is pink, it is clickable, focused, live or current; never use it for decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lane Means Job Rule",
+        "body": "A lane colour may appear only on something that belongs to that job. Never use a lane colour for a button, a link, a section accent or a status.",
+        "section": "colors"
+      },
+      {
+        "name": "The Squeeze For Display Rule",
+        "body": "Only display lines and numbers are condensed (wdth 70 to 75, weight 800). Reading text and section headlines stay at normal width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Time Rule",
+        "body": "Dates, periods and the time-axis labels use tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Nothing casts a shadow. To separate, use a hairline or the surface tone. The only box-shadows in the build are the halo around the \"now\" dot and the graphite ring that cuts timeline dots out of the spine.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Still Lanes Rule",
+        "body": "With reduced motion the particles render once in each section's shape and do not flow, drift or follow the pointer; smooth scroll and CSS transitions are switched off.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep Signal Pink for actions, hovers, focus and \"now\" only.",
+      "**Do** colour something with a lane hue only when it belongs to that job.",
+      "**Do** keep every corner square and every border a 1px hairline (2px only on the hero buttons).",
+      "**Do** set display lines and figures in Archivo 800 at wdth 70 to 75; keep reading text at normal width.",
+      "**Do** make every tap target at least 44px on mobile.",
+      "**Do** hide the hero lanes on phones and let the shipped work lead.",
+      "**Do** keep the particle cloud static under reduced motion."
+    ],
+    "donts": [
+      "**Don't** put eyebrows or kicker lines above headings, and don't use boxed kicker tags. Context lines such as a project's tag go below the name, in plain mute text.",
+      "**Don't** add a second typeface; Archivo is the only one.",
+      "**Don't** use shadows or rounded corners on cards, buttons or chips.",
+      "**Don't** use a lane colour as a general accent, and don't add a second action colour.",
+      "**Don't** use a glowing sphere or decorative 3D; the particles must encode something (jobs, then a section shape)."
+    ]
+  }
+}
