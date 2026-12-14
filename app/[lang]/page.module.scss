@@ -121,7 +121,7 @@ $wide: 960px;
 .name {
   font-size: clamp(4.5rem, 19vw, 17rem);
   font-weight: 800;
-  font-stretch: 88%;
+  font-stretch: 75%;
   line-height: 0.84;
   letter-spacing: -0.02em;
   will-change: transform;
@@ -538,7 +538,7 @@ $wide: 960px;
 .contactTitle {
   font-size: clamp(3rem, 11vw, 9rem);
   font-weight: 800;
-  font-stretch: 88%;
+  font-stretch: 75%;
   line-height: 0.9;
   letter-spacing: -0.02em;
 }

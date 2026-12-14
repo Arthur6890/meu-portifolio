@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "../globals.scss";
 import { getDictionary, hasLocale, locales } from "./dictionaries";
 
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-sans", axes: ["wdth", "opsz"] });
+const archivo = Archivo({ subsets: ["latin"], variable: "--font-sans", axes: ["wdth"] });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -27,7 +27,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return (
-    <html lang={lang === "pt" ? "pt-BR" : "en"} className={bricolage.variable}>
+    <html lang={lang === "pt" ? "pt-BR" : "en"} className={archivo.variable}>
       <body>{children}</body>
     </html>
   );
