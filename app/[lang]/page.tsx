@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Motion } from "@/components/Motion";
 import { ParticlesLoader } from "@/components/particles/ParticlesLoader";
-import { laneColor, laneSpans, links, projects, stack, timeline } from "./data";
+import { laneColor, laneSpans, links, projects, siteUrl, stack, timeline } from "./data";
 import { getDictionary, hasLocale } from "./dictionaries";
 import s from "./page.module.scss";
 
@@ -45,6 +45,26 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </header>
 
+      <script
+        type="application/ld+json"
+        // Structured data so search engines know this page is about a person and what he does.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: "Arthur Ramos",
+            alternateName: "Arthur Pereira Ramos Amaral",
+            url: `${siteUrl}/${lang}`,
+            jobTitle: t.hero.role.replace(/\.$/, ""),
+            description: t.meta.description,
+            worksFor: { "@type": "Organization", name: "CIT SENAI" },
+            alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade Federal de Minas Gerais" },
+            address: { "@type": "PostalAddress", addressLocality: "Belo Horizonte", addressRegion: "MG", addressCountry: "BR" },
+            sameAs: [links.github, links.linkedin],
+            knowsAbout: stack.map((tool) => tool.label),
+          }),
+        }}
+      />
       <main id="main" className={s.main}>
         <section id="top" className={s.hero} data-shape="lanes">
           <div className={s.heroText}>

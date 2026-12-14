@@ -1,5 +1,7 @@
 // Language-independent content: links, images and icons. Text lives in the dictionaries.
 
+export const siteUrl = "https://arthurramosdev.vercel.app";
+
 export const links = {
   email: "arthur.ramos.amaral@hotmail.com",
   linkedin: "https://www.linkedin.com/in/arthur-ramos-dev/",
@@ -81,19 +83,19 @@ export type StackPlace = "CIT SENAI" | "Qive" | "UwaVerde" | "Flash Benefícios"
 
 // Only what is on the résumé, each with the places it was actually used there.
 export const stack: { icon: string; label: string; places: StackPlace[] }[] = [
-  { icon: "ts", label: "TypeScript", places: ["CIT SENAI", "Qive", "UwaVerde", "UFMG", "projects"] },
+  { icon: "ts", label: "TypeScript", places: ["CIT SENAI", "Qive", "UwaVerde", "Flash Benefícios", "UFMG", "projects"] },
   { icon: "nextjs", label: "Next.js", places: ["CIT SENAI", "Qive", "Flash Benefícios", "UFMG", "projects"] },
-  { icon: "react", label: "React", places: ["CIT SENAI", "UwaVerde", "projects"] },
-  { icon: "react", label: "React Native", places: ["CIT SENAI"] },
+  { icon: "react", label: "React", places: ["CIT SENAI", "Qive", "UwaVerde", "Flash Benefícios", "projects"] },
+  { icon: "react", label: "React Native", places: ["CIT SENAI", "projects"] },
   { icon: "redux", label: "Redux", places: ["Qive"] },
   { icon: "dotnet", label: ".NET / C#", places: ["CIT SENAI"] },
   { icon: "nodejs", label: "Node.js", places: ["UFMG", "projects"] },
   { icon: "express", label: "Express", places: ["UFMG", "projects"] },
-  { icon: "postgres", label: "PostgreSQL", places: ["UFMG"] },
+  { icon: "postgres", label: "PostgreSQL", places: ["UFMG", "projects"] },
   { icon: "mongodb", label: "MongoDB", places: ["UFMG"] },
   { icon: "jest", label: "Jest + Testing Library", places: ["CIT SENAI", "Qive", "projects"] },
-  { icon: "vitest", label: "Vitest", places: ["UFMG"] },
+  { icon: "vitest", label: "Vitest", places: ["CIT SENAI", "UFMG", "projects"] },
   { icon: "githubactions", label: "GitHub Actions", places: ["CIT SENAI", "UwaVerde"] },
-  { icon: "vercel", label: "Vercel", places: ["UwaVerde", "projects"] },
-  { icon: "figma", label: "Figma", places: ["UwaVerde"] },
+  { icon: "vercel", label: "Vercel", places: ["UwaVerde", "Flash Benefícios", "projects"] },
+  { icon: "figma", label: "Figma", places: ["CIT SENAI", "Qive", "UwaVerde", "Flash Benefícios", "projects"] },
 ];
