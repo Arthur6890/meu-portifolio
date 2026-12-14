@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Motion } from "@/components/Motion";
+import { ParticlesLoader } from "@/components/particles/ParticlesLoader";
 import { links, projects, stack } from "./data";
 import { getDictionary, hasLocale } from "./dictionaries";
 import s from "./page.module.scss";
@@ -14,6 +15,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Motion />
+      <ParticlesLoader />
       <a className={s.skip} href="#main">
         {lang === "pt" ? "Pular para o conteúdo" : "Skip to content"}
       </a>
@@ -38,8 +40,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </header>
 
-      <main id="main">
-        <section id="top" className={s.hero} data-hero>
+      <main id="main" className={s.main}>
+        <section id="top" className={s.hero} data-hero data-shape="sphere">
           <h1 className={s.name} data-hero-name>
             <span className={s.line}>
               <span>Arthur</span>
@@ -62,7 +64,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
 
-        <section id="about" className={s.section} aria-labelledby="about-title">
+        <section id="about" data-shape="field" className={s.section} aria-labelledby="about-title">
           <h2 id="about-title" className={s.title}>
             {t.about.title}
           </h2>
@@ -81,7 +83,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </dl>
         </section>
 
-        <section id="experience" className={s.section} aria-labelledby="experience-title">
+        <section id="experience" data-shape="field" className={s.section} aria-labelledby="experience-title">
           <h2 id="experience-title" className={s.title}>
             {t.experience.title}
           </h2>
@@ -108,7 +110,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </ol>
         </section>
 
-        <section id="projects" className={s.section} aria-labelledby="projects-title">
+        <section id="projects" data-shape="wave" className={s.section} aria-labelledby="projects-title">
           <h2 id="projects-title" className={s.title}>
             {t.projects.title}
           </h2>
@@ -157,7 +159,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </ul>
         </section>
 
-        <section id="stack" className={s.section} aria-labelledby="stack-title">
+        <section id="stack" data-shape="field" className={s.section} aria-labelledby="stack-title">
           <h2 id="stack-title" className={s.title}>
             {t.stack.title}
           </h2>
@@ -179,7 +181,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
 
-        <section id="contact" className={`${s.section} ${s.contact}`} aria-labelledby="contact-title">
+        <section id="contact" data-shape="at" className={`${s.section} ${s.contact}`} aria-labelledby="contact-title">
           <h2 id="contact-title" className={s.contactTitle}>
             {t.contact.title}
           </h2>

@@ -1,6 +1,6 @@
 # Arthur Ramos, portfolio
 
-Personal portfolio in English and Portuguese. Next.js (App Router), Sass Modules, GSAP + Lenis for scroll motion.
+Personal portfolio in English and Portuguese. Next.js (App Router), Sass Modules, GSAP + Lenis for scroll motion, and a three.js (React Three Fiber) particle cloud that changes shape per section (`components/particles`).
 
 ```bash
 npm install
